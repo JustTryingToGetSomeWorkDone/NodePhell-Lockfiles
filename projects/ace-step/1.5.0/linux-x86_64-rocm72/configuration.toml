@@ -1,0 +1,13 @@
+schema-version = 1
+upstream = "https://github.com/ace-step/ACE-Step-1.5"
+summary = "Linux ROCm 7.2, AMD Radeon RX 9070 XT, pt backend"
+tested-versions = ["1.5.0"]
+tested-commits = ["ca1e85fe9430179831e6bc6be790c332190a3866"]
+platforms = ["linux-x86_64"]
+notes = "Keep upstream pyproject.toml and requirements-rocm-linux.txt. Includes a replacement launcher and its license; importing does not run that launcher. Review README.md before installation or launch."
+
+[files]
+"requirements-rocm72-linux-complete.txt" = "requirements-rocm72-linux-complete.txt"
+"nodephell.lock.toml" = "nodephell.lock.toml"
+"start_gradio_ui_rocm.sh" = "start_gradio_ui_rocm.sh"
+"LICENSE-ACE-Step.txt" = "LICENSE-ACE-Step.txt"

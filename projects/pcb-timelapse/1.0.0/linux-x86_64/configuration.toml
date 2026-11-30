@@ -1,0 +1,12 @@
+schema-version = 1
+upstream = "https://github.com/MrJamington/pcb-timelapse"
+summary = "KiCad renderer dependencies; validated with PCB Timelapse 1.0.0 and 1.3.0"
+target-directory = "pcb_timelapse"
+tested-versions = ["1.0.0", "1.3.0"]
+tested-commits = ["d391d069cb098c235c7d7b1a93e2e92b29af38c6", "ea33c06fbe86d4d3dd1ff780fd65ab6990f54e5d"]
+platforms = ["linux-x86_64"]
+notes = "KiCad remains an external prerequisite. Files belong beside render.py; use --in-place for an installed plugin directory outside its source checkout."
+
+[files]
+"pyproject.toml" = "pyproject.toml"
+"nodephell.lock.toml" = "nodephell.lock.toml"

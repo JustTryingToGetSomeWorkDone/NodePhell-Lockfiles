@@ -1,0 +1,11 @@
+schema-version = 1
+upstream = "https://github.com/ace-step/ACE-Step-1.5"
+summary = "Linux ROCm 6.4, AMD Radeon 880M, pt backend"
+tested-versions = ["1.5.0"]
+tested-commits = ["ca1e85fe9430179831e6bc6be790c332190a3866"]
+platforms = ["linux-x86_64"]
+notes = "Keep upstream pyproject.toml and requirements-rocm-linux.txt. Read README.md for GPU prerequisites, installation space, and launch instructions. Models are downloaded by ACE-Step separately."
+
+[files]
+"requirements-rocm64-linux-complete.txt" = "requirements-rocm64-linux-complete.txt"
+"nodephell.lock.toml" = "nodephell.lock.toml"

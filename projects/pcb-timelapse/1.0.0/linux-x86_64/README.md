@@ -7,6 +7,17 @@ successfully from KiCad.
 
 ## Setup
 
+With native catalogue support, run from the source checkout root:
+
+```sh
+nodephell catalogue import pcb-timelapse/1.0.0/linux-x86_64
+```
+
+The descriptor places the files in `pcb_timelapse/`. For an installed plugin
+outside the checkout, add `--project /path/to/plugin --in-place`. Review the
+import plan, then run the printed installation command. The manual procedure
+below is also supported.
+
 Install the KiCad plugin as described upstream. Then copy `pyproject.toml`
 and `nodephell.lock.toml` from this folder into the plugin folder beside
 `render.py`. In a source checkout, that's `pcb_timelapse/`. If KiCad uses an
@@ -60,7 +71,7 @@ did not prevent renderer startup or dependency selection.
 
 On 2026-11-17, upstream was updated to 1.3.0 at the commit recorded above.
 All six plugin Python files passed syntax checks, and the renderer still
-declared the same PyMuPDF and Pillow dependencies. The user confirmed that
+declared the same PyMuPDF and Pillow dependencies. Confirmed that
 `render.py --help` exited successfully through the NodePhell shim from outside
 the project and that rendering through the previously described KiCad
 workflow completed successfully with no issues.

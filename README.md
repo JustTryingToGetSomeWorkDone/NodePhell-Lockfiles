@@ -2,6 +2,11 @@
 
 **Solve a dependency problem once, solve it for everyone.**
 
+Native NodePhell catalogue integration is currently work in progress. The
+[development checkpoint](docs/development-status.md) records what is included,
+what remains to test, and how to continue work on another machine. No new
+NodePhell release accompanies this checkpoint.
+
 Getting Python software running shouldn't be harder than using the software itself. Yet here we are.
 
 NodePhell-Lockfiles is a community repository of validated dependency configurations and lockfiles for Python projects with missing, incomplete, or complex dependency declarations.
@@ -77,6 +82,30 @@ Hopefully, someone has already worked out a configuration that suits your needs!
 
 ## Getting started
 
+With a NodePhell checkout containing native catalogue support, open its browser
+from your project directory:
+
+```sh
+nodephell catalogue
+```
+
+Choose the project and configuration, read its instructions, and preview the
+files before importing. Import does not run scripts or install packages. It
+keeps upstream files that the configuration does not supply. If originals would
+change, it asks whether to back them up before retrieving the new files. Follow the next-step command printed
+by NodePhell and the configuration's README.
+
+To use a complete local clone of this collection instead:
+
+```sh
+nodephell catalogue browse --repository /path/to/NodePhell-Lockfiles
+```
+
+The generated remote catalogue must be published alongside these files before
+the default remote browser is available. Local clones are scanned directly.
+
+For manual use without the browser:
+
 Find a configuration that matches your project and copy its supplied files into your project directory.
 
 With NodePhell installed, open a terminal in your project directory and run:
@@ -114,6 +143,57 @@ Please test your configuration before submitting it. Successfully generating a l
 
 Keep things simple, reuse existing dependency declarations where possible, and submit your configuration through a pull request. There's no need to document information that's already available in the supplied files.
 
+NodePhell can prepare the contribution directory for you:
+
+```sh
+nodephell catalogue export /path/to/NodePhell-Lockfiles \
+  --project /path/to/project --project-name example \
+  --version 1.0.0 --configuration linux-x86_64
+```
+
+The descriptor and README are generated from Git, project metadata, and the
+locked runtime. The command also updates `catalogue.json`. A project can supply
+`nodephell-share.toml`, or select a formatted recipe with `--metadata FILE`,
+for details such as a GPU profile's name, prerequisites, and selected files.
+There is no need to reconstruct metadata from README prose.
+
+Configurations belong here after the application has been tested successfully.
+Their presence in this collection carries that contributor confirmation; there
+is no separate validation-status flag. Use `--notes "Any additional steps"`
+and `--tested-version VERSION` where those details cannot be derived. Existing
+contribution directories are not overwritten. `--omit-project` keeps an existing upstream
+declaration out of the contribution; `--include` adds deliberate support files.
+No files are uploaded automatically.
+
+Each published configuration carries a generated or supplied `configuration.toml` descriptor identifying
+the upstream project, explicitly tested versions and commits, target directory,
+and the files to import. This avoids inferring installation instructions from
+README prose. README files remain available for human instructions and evidence.
+
+After manually changing contributions, regenerate and check the static catalogue:
+
+```sh
+nodephell catalogue build /path/to/NodePhell-Lockfiles
+nodephell catalogue check /path/to/NodePhell-Lockfiles
+```
+
+Commit `catalogue.json` with the changed files. It records file sizes and hashes
+so clients can retrieve individual configurations and reuse their caches. Any
+static HTTPS mirror can serve the same layout; no hosting API or running service
+is required. See the [NodePhell catalogue guide](https://github.com/JustTryingToGetSomeWorkDone/NodePhell/blob/main/docs/catalogue.md)
+for the descriptor format, cache controls, import behavior, and other commands.
+
+Pull requests and pushes run the lightweight catalogue check automatically.
+It rejects missing descriptors, incomplete metadata, invalid dependency inputs,
+platform mismatches, and stale indexes. It does not install dependencies or run
+contributed software. Contributors fix data errors before review; maintaining
+the collection does not require personally testing every application. The
+workflow can be made a required check in repository settings.
+
+The workflow requires the NodePhell source branch containing the catalogue
+commands to be published first. Another static host or CI provider can use the
+same collection format and check command.
+
 Nobody is expected to become the permanent maintainer of a project just because they contributed a working lockfile for it.
 
 ## Upstream contributions
@@ -146,14 +226,15 @@ We may eventually explore ways to automate some of this through plugins, but for
 
 We'd like to make finding and sharing lockfiles just as easy as using them.
 
-Some things we're planning:
+Native NodePhell catalogue support is being prepared alongside this collection's
+machine-readable descriptors and static index. It provides browsing, search,
+project suggestions, imports, and contribution export. It is part of NodePhell
+rather than a plugin, and retrieves individual files instead of requiring a
+complete archive download. Source dependency discovery is already available
+through `nodephell discover`.
 
-- Automated ZIP downloads and a catalogue of available configurations.
-- A NodePhell plugin that checks this repository for suitable lockfiles.
-- Automatic filtering and interactive selection of compatible configurations.
-- Easier submission of working configurations directly from NodePhell.
-- Assisted dependency discovery for projects that don't declare their dependencies.
-- Automated repository maintenance and compatibility testing.
+Further work can build on real use, including easier contribution submission
+and automated repository maintenance and compatibility testing.
 
 The less manual work involved in maintaining all of this, the better.
 

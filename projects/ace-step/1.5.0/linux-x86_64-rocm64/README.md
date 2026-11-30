@@ -5,6 +5,16 @@ on an AMD Radeon 880M APU: the web interface starts and generates music.
 
 ## Files and installation
 
+With native catalogue support, import the profile from your ACE-Step checkout:
+
+```sh
+nodephell catalogue import ace-step/1.5.0/linux-x86_64-rocm64
+```
+
+Review the plan and run the printed next-step command. The importer keeps
+upstream metadata and checks for the upstream requirements file this profile
+includes. The manual procedure below remains supported.
+
 Start with [ACE-Step 1.5 at the tested revision](https://github.com/ace-step/ACE-Step-1.5/tree/ca1e85fe9430179831e6bc6be790c332190a3866).
 Copy `requirements-rocm64-linux-complete.txt` and `nodephell.lock.toml` from
 this folder into your ACE-Step folder, beside its `pyproject.toml`. Keep
@@ -123,16 +133,16 @@ x86_64, using managed CPython 3.12.15:
 - NodePhell's 203 unit tests passed. Application startup, GPU operation, and
   inference were not tested.
 
-On 2026-11-18, the user completed synchronization after freeing disk space.
+On 2026-11-18, synchronization completed after freeing disk space.
 Startup detected an AMD Radeon 880M and began downloading model files, but
 the unpinned torchao 0.18.0 failed to import with torch 2.9.1. That also caused
 PEFT imports to fail through Transformers. Pinning torchao to 0.15.0 installed
-one release, reusing the existing torch installation. The user then verified
+one release, reusing the existing torch installation. Then verified
 successful joint imports of torch 2.9.1+rocm6.4, torchao 0.15.0+rocm6.4, and
 PEFT 0.21.3. AMD device-ID data and a torchao docstring escape warning remained;
 neither prevented those imports.
 
-Following the dependency correction, the user confirmed that manually
+Following the dependency correction, confirmed that manually
 launching `./start_gradio_ui_rocm.sh` brought up the web interface and generated
 music successfully, without uv or a virtual environment.
 

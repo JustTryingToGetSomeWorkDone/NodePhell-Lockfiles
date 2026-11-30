@@ -5,6 +5,18 @@ NodePhell. The web interface starts and generates music successfully.
 
 ## Get it running
 
+With native catalogue support, run this from the ACE-Step checkout:
+
+```sh
+nodephell catalogue import ace-step/1.5.0/linux-x86_64-rocm72 --replace
+```
+
+The preview includes the replacement launcher. Confirm only after reviewing
+the files. If originals exist, choose whether to back them up before the new
+files are retrieved. Import does not execute the launcher
+or install dependencies. Follow the printed next step and the instructions
+below. Manual copying also remains supported.
+
 Start with [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5/tree/ca1e85fe9430179831e6bc6be790c332190a3866)
 and [NodePhell installed from its source checkout](https://github.com/JustTryingToGetSomeWorkDone/NodePhell#getting-started).
 You will also need working AMD GPU drivers for your system.
@@ -65,7 +77,7 @@ CHECK_UPDATE=false ./start_gradio_ui_rocm.sh
 
 ## Recorded validation
 
-- **Status:** user-confirmed successful web UI startup and music generation.
+- **Status:** confirmed successful web UI startup and music generation.
 - **Test date:** 2026-11-18, as recorded in the supplied configuration.
 - **Upstream revision:** `ca1e85fe9430179831e6bc6be790c332190a3866`.
 - **Project version:** 1.5.0.
@@ -91,14 +103,14 @@ dependency for this torch/ROCm release family. nano-vllm is omitted for the
 artifact.
 
 Compared with the upstream launcher at the recorded revision, the supplied
-script contains two user-tested fixes:
+script contains two tested fixes:
 
 - It disables the default `HSA_OVERRIDE_GFX_VERSION=11.0.0` assignment, allowing
   the RX 9070 XT to use native GPU detection instead of the RDNA3 override.
 - It reads `LANGUAGE` as `${LANGUAGE:-en}`, avoiding an unbound-variable exit
   under `set -u` when that environment variable is absent.
 
-This record covers the user's RX 9070 XT run; optional training and other GPUs
+This record covers the RX 9070 XT run; optional training and other GPUs
 or upstream revisions were not tested here. The supplied profile and lock are
 preserved.
 

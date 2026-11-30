@@ -1,0 +1,27 @@
+name: Check configuration catalogue
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check out the catalogue tools
+        uses: actions/checkout@v7
+        with:
+          repository: JustTryingToGetSomeWorkDone/NodePhell
+          ref: main
+          path: .nodephell-tools
+          persist-credentials: false
+      - name: Check descriptors, dependency inputs, hashes, and index freshness
+        run: /usr/bin/python3 .nodephell-tools/bin/nodephell catalogue check .
