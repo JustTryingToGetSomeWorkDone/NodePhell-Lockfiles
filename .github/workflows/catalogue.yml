@@ -23,5 +23,24 @@ jobs:
           ref: main
           path: .nodephell-tools
           persist-credentials: false
+      - name: Check out the trusted source policy
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          path: .trusted-collection
+          persist-credentials: false
       - name: Check descriptors, dependency inputs, hashes, and index freshness
         run: /usr/bin/python3 .nodephell-tools/bin/nodephell catalogue check .
+      - name: Review dependency sources using the trusted policy
+        run: |
+          /usr/bin/python3 .nodephell-tools/bin/nodephell catalogue audit . \
+            --policy .trusted-collection/source-policy.toml \
+            --cache-dir "$RUNNER_TEMP/source-review-cache" \
+            --report "$RUNNER_TEMP/source-review.json" \
+            --markdown "$RUNNER_TEMP/source-review.md"
+      - name: Publish the source review queue
+        if: always()
+        run: |
+          if test -f "$RUNNER_TEMP/source-review.md"; then
+            cat "$RUNNER_TEMP/source-review.md" >> "$GITHUB_STEP_SUMMARY"
+          fi

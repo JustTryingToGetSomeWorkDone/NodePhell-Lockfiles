@@ -7,6 +7,11 @@ Native NodePhell catalogue integration is currently work in progress. The
 what remains to test, and how to continue work on another machine. No new
 NodePhell release accompanies this checkpoint.
 
+All contributions require human review before inclusion. The new
+[source-review report](docs/source-review.md) checks declared origins and
+queues external sources for inspection. A passing automated check does not
+authorize a merge or establish that a dependency is free of malware.
+
 Getting Python software running shouldn't be harder than using the software itself. Yet here we are.
 
 NodePhell-Lockfiles is a community repository of validated dependency configurations and lockfiles for Python projects with missing, incomplete, or complex dependency declarations.
@@ -189,6 +194,11 @@ platform mismatches, and stale indexes. It does not install dependencies or run
 contributed software. Contributors fix data errors before review; maintaining
 the collection does not require personally testing every application. The
 workflow can be made a required check in repository settings.
+
+The new source-audit step also checks origin evidence using the trusted base
+policy and publishes outstanding findings in the job summary. Initial external
+sources remain unapproved. See [source review](docs/source-review.md) before
+adding approvals or enabling required checks.
 
 The workflow requires the NodePhell source branch containing the catalogue
 commands to be published first. Another static host or CI provider can use the

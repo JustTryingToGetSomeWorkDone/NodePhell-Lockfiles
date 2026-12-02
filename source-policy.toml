@@ -1,0 +1,13 @@
+# Maintainer-controlled source review policy.
+# CI uses the pull request BASE branch's copy, never approvals supplied by a PR.
+schema-version = 1
+verify-pypi = true
+review-source-builds = true
+
+# No external source is automatically approved by this initial policy.
+# Review the audit report before adding an exact ID with a reason:
+#
+# [[approvals]]
+# id = "<64-character review ID from the report>"
+# subject = "Readable description of the reviewed artifact or source"
+# reason = "What was inspected and why this exact source was accepted"

@@ -1,5 +1,25 @@
 # Collection integration checkpoint — 2026-11-30
 
+## Local source-review additions — 2026-12-02
+
+The collection now has an empty maintainer-controlled `source-policy.toml`,
+CODEOWNERS, and a source-audit CI step using the pull request base policy.
+Every merge still requires human review. Exact external sources, source
+builds, and supplied support files are queued rather than automatically
+trusted. See [source review](source-review.md).
+
+NodePhell's 319 unit tests pass. An offline audit of these three configurations
+returned 22 needs-review and 127 verification-pending findings; no source was
+approved and no package was downloaded. A subsequent live metadata audit
+verified all 127 PyPI artifacts and returned 27 needs-review findings, including
+five package release advisory reports. No pending verifications or rejected
+sources were reported. Applicability of those advisories, external source
+review, and the updated hosted workflow remain outstanding. Existing external sources will
+need review before the new CI can pass. Repository rules enforcing owner
+review have not been configured by this change. Publication was authorized
+on 2026-12-02. Publish the NodePhell command before this CI; unresolved source
+findings must remain visible rather than being automatically approved.
+
 Native NodePhell catalogue support is being pushed as work in progress. No new
 NodePhell version or release is being published; the current release remains
 0.3.0. Git dependency support is included in the NodePhell checkpoint and has
@@ -54,3 +74,31 @@ overwritten automatically.
 Do not tag or release a new NodePhell version until repository support is ready
 and release publication has been explicitly authorized. Keep documentation
 paths generic and use direct descriptions of confirmed results.
+
+## ACE-Step advisory inspection — 2026-12-02
+
+The five package-level findings group 62 distinct advisory identities after
+alias merging. A static review records platform-specific conditions and
+remaining uncertainties, with no approvals granted. Gradio 6.2.0 excludes
+fixed Pillow/Starlette versions, and ACE-Step caps Transformers below the
+reported fixes. Latest Transformers also conflicts with the locked Diffusers
+Hub requirement. A concrete metadata-only candidate and all advisory IDs are
+recorded in the [review](reviews/ace-step-advisories-2026-12-02.md).
+Existing locks and application files remain unchanged. Subsequent direction
+is to preserve the confirmed working profiles and stop researching ACE-Step
+migration. Do not resume the proposed compatibility experiment without a new
+request; maintaining upstream dependency chains is outside this work.
+
+## Offline export review packets — 2026-12-02
+
+NodePhell now generates contribution-review.json and contribution-review.md
+with each export. These gather project metadata, a manifest, exact source
+identities, and review findings offline for that configuration. No approvals,
+verification cache, or online records are consulted. The reports are
+contributor evidence and are not imported as dependency files. Maintainer CI
+must regenerate its own audit with the trusted policy. Automatic PR submission
+is not implemented. All 324 unit tests pass; temporary exports of JPG_to_PDF
+and PCB Timelapse also passed catalogue checks without downloads or changes
+to their original metadata and locks. Publication of this checkpoint was
+authorized on 2026-12-02; no new release or tag is included. GitHub merge rules
+require authenticated account access, which is not currently configured here.
