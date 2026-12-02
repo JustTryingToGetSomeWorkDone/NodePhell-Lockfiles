@@ -1,5 +1,29 @@
 # Collection integration checkpoint — 2026-11-30
 
+## Published checkpoint — 2026-12-02
+
+NodePhell's implementation was pushed as `861bcbd`; the collection policy and
+workflow were pushed as `81c9203`. All 324 unit tests passed before publication,
+and the actual export command generated the packet successfully in a temporary
+collection. Existing application profiles and dependency locks were preserved.
+No new release or tag was created.
+
+The [first updated hosted run](https://github.com/JustTryingToGetSomeWorkDone/NodePhell-Lockfiles/actions/runs/46810226768)
+passed the three checkout steps and catalogue validation. The audit step exited
+2, leaving the overall job red for the unresolved review queue; this is not an
+application-compatibility failure. Its summary step completed successfully.
+The follow-up reporting change makes missing reports fail explicitly and adds
+result counts to check annotations. Its local shell smoke check passed both
+report-present and report-missing cases.
+
+Public GitHub metadata confirms `main` is currently unprotected. Changing its
+merge rules requires authenticated GitHub settings access, which is not
+configured in this environment. See the [settings checklist](source-review.md#merge-rule-settings).
+Current hosted details are also recorded in
+[NodePhell's handoff](https://github.com/JustTryingToGetSomeWorkDone/NodePhell/blob/main/docs/development-status.md).
+Do not clear this queue with automatic approvals, change upstream dependency
+chains, or publish a release merely to turn the check green.
+
 ## Local source-review additions — 2026-12-02
 
 The collection now has an empty maintainer-controlled `source-policy.toml`,
@@ -14,7 +38,7 @@ approved and no package was downloaded. A subsequent live metadata audit
 verified all 127 PyPI artifacts and returned 27 needs-review findings, including
 five package release advisory reports. No pending verifications or rejected
 sources were reported. Applicability of those advisories, external source
-review, and the updated hosted workflow remain outstanding. Existing external sources will
+review remained outstanding at this stage; the hosted result is recorded above. Existing external sources will
 need review before the new CI can pass. Repository rules enforcing owner
 review have not been configured by this change. Publication was authorized
 on 2026-12-02. Publish the NodePhell command before this CI; unresolved source

@@ -41,6 +41,17 @@ jobs:
       - name: Publish the source review queue
         if: always()
         run: |
-          if test -f "$RUNNER_TEMP/source-review.md"; then
-            cat "$RUNNER_TEMP/source-review.md" >> "$GITHUB_STEP_SUMMARY"
-          fi
+          /usr/bin/python3 - <<'PYTHON'
+          import json
+          import os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          markdown = root / "source-review.md"
+          if not markdown.is_file() or not (root / "source-review.json").is_file():
+              raise SystemExit("Source report missing; inspect the preceding setup and audit steps.")
+          report = json.loads((root / "source-review.json").read_text())
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+              summary.write(markdown.read_text())
+          counts = json.dumps(report["counts"], sort_keys=True)
+          print("::notice title=Source review results::Published review queue: " + counts)
+          PYTHON

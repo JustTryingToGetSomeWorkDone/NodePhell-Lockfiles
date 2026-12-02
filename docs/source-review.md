@@ -65,9 +65,27 @@ on 2026-12-02 verified 127 PyPI artifacts and left 27 review findings: 14 extern
 package artifacts, two interpreters, three source declarations, two support
 files, one retained upstream input, and five package release advisory reports.
 No pending verifications or rejected sources were reported, and no approvals
-were granted. Advisory applicability, external source review, and the updated
-hosted workflow remain to be validated.
+were granted. The [updated hosted run](https://github.com/JustTryingToGetSomeWorkDone/NodePhell-Lockfiles/actions/runs/46810226768)
+passed checkout and catalogue checks; the audit exited 2 for the unresolved
+review queue. Approvals remain outstanding. The reporting follow-up adds the
+counts to check annotations and fails explicitly if report files are missing.
 
 The [ACE-Step advisory review](reviews/ace-step-advisories-2026-12-02.md)
 records the initial static applicability assessment, all advisory identities,
 and version conflicts. It grants no approvals or application-compatibility claims.
+
+## Merge-rule settings
+
+At publication on 2026-12-02, GitHub reported that main was unprotected. Open
+[branch settings](https://github.com/JustTryingToGetSomeWorkDone/NodePhell-Lockfiles/settings/branches)
+and create a protection rule for `main` with:
+
+- Require a pull request before merging and one approving review.
+- Require review from code owners.
+- Dismiss stale approvals when new changes are pushed.
+- Require the `check` status from GitHub Actions before merging.
+
+These settings are not enabled by committing CODEOWNERS. Enabling them needs
+owner/admin account access. With one maintainer, plan a maintenance route or a
+second reviewer before disabling administrator bypass; authors cannot approve
+their own pull requests. See [GitHub's branch protection guide](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches).
