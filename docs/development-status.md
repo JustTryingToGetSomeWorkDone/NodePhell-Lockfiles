@@ -24,8 +24,16 @@ Application testing remains the contributor's responsibility.
 
 Push the NodePhell command implementation before this collection: the CI
 workflow checks out NodePhell `main` and runs `catalogue check`. It installs no
-packages and runs no contributed application code. Its first hosted result and
-the live default-remote browsing/cache/import workflow still need recording.
+packages and runs no contributed application code. The first
+[hosted run](https://github.com/JustTryingToGetSomeWorkDone/NodePhell-Lockfiles/actions/runs/46384451072)
+passed; this was verified on 2026-12-02 along with access to the published
+three-entry index. NodePhell's `tests/manual_catalogue.py` subsequently passed
+all live retrieval, refresh, caching, offline import, cancellation, and backup
+checks on 2026-12-02. Interactive new-file and original-backup browser flows also
+passed. The imported PCB Timelapse 1.3.0 renderer subsequently printed help
+without import errors, reusing all 13 locked releases on CPython 3.12.15. A new
+full video render was not performed. The detailed results are in
+[published catalogue validation](https://github.com/JustTryingToGetSomeWorkDone/NodePhell/blob/main/docs/catalogue-validation.md).
 The workflow can be made a required repository check through branch rules.
 
 From a NodePhell checkout containing catalogue support:
